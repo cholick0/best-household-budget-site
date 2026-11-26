@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Anggaran Rumah Tangga</title>
+<meta name="description" content="Dompet Keluarga: kelola pemasukan, pengeluaran, anggaran per kategori, dan laporan keuangan rumah tangga Keluarga Santoso — semua tersimpan di perangkat Anda.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/dashboard" aria-label="Dompet Keluarga — Beranda">
+      <span class="brand-mark" aria-hidden="true">◉</span>
+      <span class="brand-text"><strong>Dompet Keluarga</strong><small>Anggaran rumah tangga, rapi setiap bulan</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="#/dashboard" data-route="dashboard">Dasbor</a>
+      <a href="#/transaksi" data-route="transaksi">Transaksi</a>
+      <a href="#/anggaran" data-route="anggaran">Anggaran</a>
+      <a href="#/laporan" data-route="laporan">Laporan</a>
+    </nav>
+    <p class="household-chip">Keluarga Santoso · November 2026</p>
+  </div>
+</header>
+
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<footer class="wrap foot">
+  <p><strong>Dompet Keluarga</strong> — dibuat untuk Keluarga Santoso. Semua data tersimpan di perangkat Anda (localStorage) dan tidak pernah dikirim ke mana pun. Situs ini berjalan sepenuhnya offline.</p>
+  <p class="foot-note">Angka contoh bulan November 2026 · Gaji Rp12.500.000 · Target tabungan 20%</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
