@@ -169,6 +169,8 @@ form.add-form { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap:
   border-radius: var(--radius); padding: 14px 18px; font-size: 15px;
 }
 .callout strong { color: var(--green-900); }
+.callout.danger { background: var(--red-soft); border-color: #e8b4ad; }
+.callout.danger strong { color: var(--red); }
 .tip-list { margin: 0; padding-left: 20px; }
 .tip-list li { margin-bottom: 8px; }
 .empty { color: var(--muted); font-style: italic; }

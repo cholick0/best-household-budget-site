@@ -174,9 +174,14 @@ export function renderBudget(state) {
   const { income, expense } = monthTotals(state);
   const totalBudget = CATEGORIES.reduce((s, c) => s + (state.budgets[c.id] ?? c.budget), 0);
   const pct = totalBudget > 0 ? Math.round((expense / totalBudget) * 100) : 0;
+  const spent = spentByCategory(state);
+  const over = CATEGORIES
+    .filter((c) => spent[c.id] > (state.budgets[c.id] ?? c.budget))
+    .map((c) => ({ label: c.label, overBy: spent[c.id] - (state.budgets[c.id] ?? c.budget) }));
   return `
   <h1>Anggaran</h1>
   <p class="lede">Tetapkan batas belanja tiap kategori di awal bulan, lalu pantau pemakaiannya. Anggaran total bulan ini <strong>${formatRupiah(totalBudget)}</strong> dari pemasukan ${formatRupiah(income)} — sudah terpakai <strong>${pct}%</strong>.</p>
+  ${over.length ? `<div class="callout danger" role="alert"><strong>Anggaran terlampaui:</strong> ${over.map((o) => `${o.label} melebihi ${formatRupiah(o.overBy)}`).join("; ")}. Naikkan batasnya lewat kolom “Ubah anggaran” di bawah, atau kurangi belanja kategori itu sampai akhir bulan.</div>` : ""}
   <section class="card" aria-labelledby="anggaran-judul">
     <h2 id="anggaran-judul">Anggaran per kategori — ${HOUSEHOLD.month}</h2>
     ${budgetRows(state, true)}
